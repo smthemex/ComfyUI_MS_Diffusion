@@ -3,7 +3,8 @@ name = "comfyui_ms_diffusion"
 description = "you can make story in comfyUI using MS-diffusion"
 version = "1.1.0"
 license = "LICENSE"
-dependencies = ["tensorboard", "scipy", "opencv-python", "PyYAML"]
+# Native chain depends only on torch, which ComfyUI already provides.
+dependencies = []
 
 [project.urls]
 Repository = "https://github.com/smthemex/ComfyUI_MS_Diffusion"

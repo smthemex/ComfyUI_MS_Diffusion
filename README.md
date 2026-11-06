@@ -1,87 +1,48 @@
-Youu can using MS_Diffusion in ComfyUI 
+# ComfyUI_MS_Diffusion
 
--- 
-MS-Diffusion origin From: [MS-Diffusion](https://github.com/MS-Diffusion/MS-Diffusion)
-----
+[MS-Diffusion](https://github.com/MS-Diffusion/MS-Diffusion) multi-subject zero-shot image personalization with layout guidance
 
-**NEW Update**
+# Upadtes
+* 借助agent（自动）使用comfyUI核心重新封装此方法 / Re-implement this method with the help of agent to re-package it into the core of comfyUI
 ---
-* 2024/09/06:fix runway error/load single controlnet now /首次加载不再需要连外网。  
 
-**Previous updates**
-* del clip repo，Add comfyUI clip_vision loader/加入comfyUI的clip vision节点，不再使用 clip repo。   
-
-1.Installation
+# Installation  
 -----
-  In the ./ComfyUI /custom_node directory, run the following:   
-
-  ``` python 
-  git clone https://github.com/smthemex/ComfyUI_MS_Diffusion.git
-
-  ```
-2.requirements  
-----
+  In the ./ComfyUI/custom_nodes directory, run the following:   
 ```
-pip install -r requirements.txt
-```
-缺啥装啥。   
-If the module is missing, please pip install   
-
-3 Need  model 
-----
-Need download "ms_adapter.bin" : [link](https://huggingface.co/doge1516/MS-Diffusion/tree/main)    
-clip vision model  （ any  base from CLIP-ViT-bigG-14-laion2B-39B-b160k）  
-Control_img image preprocessing, please use other nodes    
-```
-├── ComfyUI/models/checkpoints/
-|             ├── any SDXL weigth
-├── ComfyUI/models/photomaker/
-|             ├── ms_adapter.bin
-├── ComfyUI/models/clip_vision/
-|             ├── clip_vision_g.safetensors  or CLIP-ViT-bigG-14-laion2B-39B-b160k.safetensors 
-├── ComfyUI/models/controlnet 
-|             ├──any SDXL controlnet  
+git clone https://github.com/smthemex/ComfyUI_MS_Diffusion
 ```
 
-4 using tips
----
---生成物体名称需要用[  ]括起来，有多少个物体，就要有多少张图片输入;  
---To generate object names, they need to be enclosed in [  ]. As many objects as there are, there must be as many images to input;     
-
-5 Example
-----
-
-normal 2 boject 常规双主体图生图 最新示例。     
-![](https://github.com/smthemex/ComfyUI_MS_Diffusion/blob/main/examples/example_new.png)
-
-normal 4 boject 4主体图生图。更多的主体没有测试，旧示例，仅供参考。            
-![](https://github.com/smthemex/ComfyUI_MS_Diffusion/blob/main/examples/autolayerimg4img.png)
-
-2 object zero shot and controlnet img2img  双物体加controlnet引导 图生图,旧示例，仅供参考  
-![](https://github.com/smthemex/ComfyUI_MS_Diffusion/blob/main/examples/controlnet%20_obj.png)
-![](https://github.com/smthemex/ComfyUI_MS_Diffusion/blob/main/examples/controlnet%20_obj1.png)
-
-
-6 Citation
-------
-MS-Diffusion
+## Models
+[sdxl](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)
+[ms-ipadapter](https://huggingface.co/doge1516/MS-Diffusion)
 ```
-@misc{wang2024msdiffusion,
-  title={MS-Diffusion: Multi-subject Zero-shot Image Personalization with Layout Guidance}, 
-  author={X. Wang and Siming Fu and Qihan Huang and Wanggui He and Hao Jiang},
-  year={2024},
-  eprint={2406.07209},
-  archivePrefix={arXiv},
-  primaryClass={cs.CV}
-}
+├── ComfyUI/models/checkpoints
+|     ├── sd_xl_base_1.0.safetensors #any sdxl
+├── ComfyUI/models/photomaker #ipadapter
+|        ├──ms_adapter.bin
 ```
 
-IP-Adapter
+## Multi-subject (multiple reference images)
+
+| # | Sequence | Example (2 subjects) |
+|---|---|---|
+| 1 | IMAGE batch order (native `ImageBatch`: image1, image2, ...) | `ms_dog.jpg` → image1, `ms_cat.jpg` → image2 |
+| 2 | `[subject]` order in `prompt` | `a [dog] and a [cat] on the beach` |
+| 3 | `boxes`, `;`-separated, one `x1,y1,x2,y2` each | `0., 0.25, 0.4, 0.75;0.6, 0.25, 1., 0.75` |
+
+## Example
+
+![](https://github.com/smthemex/ComfyUI_MS_Diffusion/blob/main/example_workflows/example.png)
+
+## Citation
 ```
-@article{ye2023ip-adapter,
-  title={IP-Adapter: Text Compatible Image Prompt Adapter for Text-to-Image Diffusion Models},
-  author={Ye, Hu and Zhang, Jun and Liu, Sibo and Han, Xiao and Yang, Wei},
-  booktitle={arXiv preprint arxiv:2308.06721},
-  year={2023}
+@inproceedings{
+  wang2025msdiffusion,
+  title={{MS}-Diffusion: Multi-subject Zero-shot Image Personalization with Layout Guidance},
+  author={Xierui Wang and Siming Fu and Qihan Huang and Wanggui He and Hao Jiang},
+  booktitle={The Thirteenth International Conference on Learning Representations},
+  year={2025},
+  url={https://openreview.net/forum?id=PJqP0wyQek}
 }
 ```

@@ -1,0 +1,864 @@
+{
+  "id": "86c7c72a-3cc3-4d80-ac53-395f0f1a672f",
+  "revision": 0,
+  "last_node_id": 19,
+  "last_link_id": 44,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "CLIPVisionLoader",
+      "pos": [
+        370.8325188848841,
+        179.37975031596505
+      ],
+      "size": [
+        288.5261157862166,
+        61.99996640263096
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "CLIP_VISION",
+          "name": "CLIP_VISION",
+          "type": "CLIP_VISION",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "CLIP Vision G",
+      "properties": {
+        "Node name for S&R": "CLIPVisionLoader"
+      },
+      "widgets_values": [
+        "clip_vision_g.safetensors"
+      ],
+      "widgets_values_named": {
+        "clip_name": "clip_vision_g.safetensors"
+      }
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [
+        370.7321179172254,
+        417.8313576180781
+      ],
+      "size": [
+        315,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        },
+        {
+          "label": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "title": "subject image(s)",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "rabbit.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "rabbit.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "CLIPVisionEncode",
+      "pos": [
+        388.2932244009372,
+        296.3283550695895
+      ],
+      "size": [
+        297.9367589978424,
+        85.87358125758468
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "clip_vision",
+          "name": "clip_vision",
+          "type": "CLIP_VISION",
+          "link": 1
+        },
+        {
+          "label": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CLIP_VISION_OUTPUT",
+          "name": "CLIP_VISION_OUTPUT",
+          "type": "CLIP_VISION_OUTPUT",
+          "slot_index": 0,
+          "links": [
+            37
+          ]
+        }
+      ],
+      "title": "CLIP Vision encode",
+      "properties": {
+        "Node name for S&R": "CLIPVisionEncode"
+      },
+      "widgets_values": [
+        "center"
+      ],
+      "widgets_values_named": {
+        "crop": "center"
+      }
+    },
+    {
+      "id": 5,
+      "type": "MSDiffusionLoader",
+      "pos": [
+        366.4898045653227,
+        -103.33187302053278
+      ],
+      "size": [
+        314.0874241798911,
+        85.99999774294434
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "MS_ADAPTER",
+          "name": "ms_adapter",
+          "type": "MS_ADAPTER",
+          "slot_index": 0,
+          "links": [
+            30,
+            33
+          ]
+        }
+      ],
+      "title": "MS adapter",
+      "properties": {
+        "Node name for S&R": "MSDiffusionLoader"
+      },
+      "widgets_values": [
+        "ms_adapter.bin"
+      ],
+      "widgets_values_named": {
+        "ms_adapter": "ms_adapter.bin"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        789.8543229164497,
+        104.03036582957571
+      ],
+      "size": [
+        261.1503022979092,
+        57.99999888788844
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 42
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 44
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "positive",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "best quality, high quality, a  dog  on the beach"
+      ],
+      "widgets_values_named": {
+        "text": "best quality, high quality, a  dog  on the beach"
+      }
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [
+        789.7131145434341,
+        155.84224816498624
+      ],
+      "size": [
+        290.3512025062168,
+        101.9999896298381
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "label": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "negative",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "(worst quality, low quality, normal quality, lowres),"
+      ],
+      "widgets_values_named": {
+        "text": "(worst quality, low quality, normal quality, lowres),"
+      }
+    },
+    {
+      "id": 10,
+      "type": "EmptyLatentImage",
+      "pos": [
+        743.7407173134332,
+        533.9610772211638
+      ],
+      "size": [
+        341.4616713091804,
+        127.29972476947185
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            28
+          ]
+        }
+      ],
+      "title": "empty latent",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [
+        1156.9620824336098,
+        80.54740592847531
+      ],
+      "size": [
+        315,
+        262
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 31
+        },
+        {
+          "label": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 23
+        },
+        {
+          "label": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 21
+        },
+        {
+          "label": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "label": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "KSampler",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        0,
+        "fixed",
+        20,
+        7,
+        "euler",
+        "normal",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "steps": 20,
+        "cfg": 7,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [
+        1161.771010927863,
+        430.2061194051902
+      ],
+      "size": [
+        235.70637510865785,
+        54.000003526763365
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "label": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "VAE decode",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [
+        1436.9519060913603,
+        380.93267297794523
+      ],
+      "size": [
+        323.21237046819726,
+        345.78613186594066
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "save",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "MSDiffusion_native"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "MSDiffusion_native"
+      }
+    },
+    {
+      "id": 15,
+      "type": "MSDiffusionApply",
+      "pos": [
+        1162.9935239715307,
+        -124.92663717491732
+      ],
+      "size": [
+        312.0376519607282,
+        153.9999850172292
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 39
+        },
+        {
+          "name": "ms_adapter",
+          "type": "MS_ADAPTER",
+          "link": 33
+        },
+        {
+          "name": "ms_embeds",
+          "type": "MS_EMBEDS",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MSDiffusionApply"
+      },
+      "widgets_values": [
+        0.8,
+        5
+      ],
+      "widgets_values_named": {
+        "scale": 0.8,
+        "start_step": 5
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 16,
+      "type": "MSDiffusionConditioning",
+      "pos": [
+        730.952378177398,
+        206.97648380148877
+      ],
+      "size": [
+        368.06279843507633,
+        290.0000117777662
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ms_adapter",
+          "type": "MS_ADAPTER",
+          "link": 30
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 40
+        },
+        {
+          "name": "clip_vision_output",
+          "type": "CLIP_VISION_OUTPUT",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ms_embeds",
+          "type": "MS_EMBEDS",
+          "links": [
+            35
+          ]
+        },
+        {
+          "name": "prompt_clean",
+          "type": "STRING",
+          "links": [
+            36,
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MSDiffusionConditioning"
+      },
+      "widgets_values": [
+        "best quality, high quality, a [rabbit] on the beach",
+        "0.25, 0.25, 0.75, 0.75",
+        0.5,
+        false
+      ],
+      "widgets_values_named": {
+        "prompt": "best quality, high quality, a [rabbit] on the beach",
+        "boxes": "0.25, 0.25, 0.75, 0.75",
+        "mask_threshold": 0.5,
+        "drop_grounding_tokens": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 18,
+      "type": "PreviewAny",
+      "pos": [
+        1154.0802681233788,
+        536.8622571930127
+      ],
+      "size": [
+        250.7532473108919,
+        138.00003538379124
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 19,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        363.48933959561873,
+        32.07108167105924
+      ],
+      "size": [
+        303.36346898987495,
+        102.00001573582173
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            39
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            40,
+            42,
+            43
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "sd_xl_base_1.0.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "sd_xl_base_1.0.safetensors"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      4,
+      0,
+      "CLIP_VISION"
+    ],
+    [
+      15,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      17,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      3,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ],
+    [
+      21,
+      8,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      23,
+      7,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      28,
+      10,
+      0,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      30,
+      5,
+      0,
+      16,
+      0,
+      "MS_ADAPTER"
+    ],
+    [
+      31,
+      15,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      33,
+      5,
+      0,
+      15,
+      1,
+      "MS_ADAPTER"
+    ],
+    [
+      35,
+      16,
+      0,
+      15,
+      2,
+      "MS_EMBEDS"
+    ],
+    [
+      36,
+      16,
+      1,
+      18,
+      0,
+      "STRING"
+    ],
+    [
+      37,
+      4,
+      0,
+      16,
+      2,
+      "CLIP_VISION_OUTPUT"
+    ],
+    [
+      39,
+      19,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      40,
+      19,
+      1,
+      16,
+      1,
+      "CLIP"
+    ],
+    [
+      41,
+      19,
+      2,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      42,
+      19,
+      1,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      43,
+      19,
+      1,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      44,
+      16,
+      1,
+      7,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Group",
+      "bounding": [
+        353.48933959561873,
+        -187.6268820305459,
+        1416.6749369639388,
+        937.4582396486239
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.964414990215265,
+      "offset": [
+        -61.41614699554228,
+        257.04284223878574
+      ]
+    },
+    "frontendVersion": "1.58.5"
+  },
+  "version": 0.4
+}
